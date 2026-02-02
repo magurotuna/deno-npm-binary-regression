@@ -17,23 +17,8 @@ $ file /root/.cache/esbuild/bin/@esbuild-linux-x64@0.20.2
 
 ## Reproduction
 
-This does **not** reproduce on all systems (e.g. NixOS is unaffected). Use Docker with Ubuntu 24.04 to reliably reproduce.
-
 ```bash
-docker run --rm -it -v "$(pwd):/app" -w /app ubuntu:24.04 bash
-```
-
-Inside the container:
-
-```bash
-# Install dependencies
-apt-get update && apt-get install -y curl unzip
-
-# Install the broken Deno version
-curl -fsSL https://deno.land/install.sh | DENO_INSTALL=/usr/local sh -s v2.6.7
-
-# Run
-deno run -A main.ts
+docker run --rm -it -v "$(pwd):/app" -w /app denoland/deno:2.6.7 deno run -A main.ts
 ```
 
 ### Expected
