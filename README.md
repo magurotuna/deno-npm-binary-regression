@@ -40,3 +40,7 @@ error: Uncaught (in promise) Error: Failed to spawn '.../@esbuild-linux-x64@...'
 ## Bisect result
 
 The regression was introduced in commit [`1013662`](https://github.com/denoland/deno/commit/101366214bc1da3fdc7061abdba22ed900d3af89) — `refactor: update deno_core (#31607)`, which updates `deno_core` for [denoland/deno_core#1262](https://github.com/denoland/deno_core/pull/1262).
+
+## Additional info
+
+This causes fresh build error, as reported in https://github.com/denoland/fresh/issues/3672
